@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>ATIVOX — Painel do Divulgador</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,28 +11,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f2f3fa; --bg2:#e9ebf6; --surface:#ffffff; --surface2:#f6f7fc;
-    --ink:#12142b; --muted:#5b5f7c; --line:#dde0ef;
-    --violet:#6c4cf1; --violet-dark:#5438d6; --violet-soft:#ece7ff;
-    --teal:#0dbfa8; --teal-dark:#067a68; --teal-soft:#d7f6f0;
-    --amber:#e8930c; --amber-soft:#fdf0d7;
-    --red:#d92d20; --red-soft:#ffe4e0;
-    --sidebar:#10122a; --sidebar2:#171a38; --sidebar-ink:#c9cdea; --sidebar-muted:#8b8fb3;
-    --radius:18px;
-    --shadow:0 10px 30px rgba(18,20,43,.08);
+    --bg:#000000; --bg2:#0a0a0a; --surface:#0f0f12; --surface2:#17171c;
+    --ink:#ffffff; --muted:#b8b8c6; --line:#26262e;
+    --violet:#8b5cf6; --violet-dark:#7c3aed; --violet-soft:#22173d;
+    --teal:#00e5a0; --teal-dark:#00c98a; --teal-soft:#0a2e22;
+    --amber:#FFD500; --amber-dark:#e6c200; --amber-soft:#2a2400;
+    --gold:#FFD500;
+    --red:#ff4d4d; --red-soft:#2e0f0f;
+    --sidebar:#000000; --sidebar2:#111116; --sidebar-ink:#e6e6f0; --sidebar-muted:#9a9ab0;
+    --radius:16px;
+    --shadow:0 12px 32px rgba(0,0,0,.65);
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0a0c1c; --bg2:#0d0f24; --surface:#14162e; --surface2:#191b36;
-      --ink:#eef0ff; --muted:#a3a6c4; --line:#262945;
-      --violet-soft:#2a2350; --teal-soft:#0d2f2a; --amber-soft:#33270e; --red-soft:#3a1a17;
-      --shadow:0 10px 30px rgba(0,0,0,.35);
-    }
-  }
-  *{box-sizing:border-box}
+  *{box-sizing:border-box;text-transform:uppercase !important}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-  h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.15;margin:0}
+  body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:#000000;color:var(--ink);line-height:1.5;letter-spacing:.02em}
+  h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.15;margin:0;letter-spacing:.03em;font-weight:800}
   p{margin:0}
   a{color:inherit}
   img{max-width:100%;display:block}
@@ -244,6 +237,67 @@
   .toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:#10122a;color:#fff;padding:13px 20px;border-radius:999px;font-weight:800;font-size:.9rem;box-shadow:var(--shadow);transition:.3s;z-index:80;max-width:92vw;text-align:center}
   .toast.show{transform:translate(-50%,0)}
   footer{max-width:1180px;margin:0 auto;padding:0 20px 34px;color:var(--muted);font-size:.84rem;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+  /* ===== TEMA COMERCIAL PRETO + MAIÚSCULAS ===== */
+  ::placeholder{text-transform:uppercase !important;letter-spacing:.04em}
+  input,select,textarea{letter-spacing:.03em}
+  .sidebar{border-right:1px solid #222228;background:#000 !important}
+  .brand b{font-size:1.35rem;letter-spacing:.06em}
+  .brand b em{color:var(--gold)}
+  .brand-mark{background:linear-gradient(135deg,var(--gold),#ff8a00);box-shadow:0 0 0 1px rgba(255,213,0,.35),0 8px 20px rgba(255,213,0,.25)}
+  .nav-item{letter-spacing:.05em;font-weight:800}
+  .nav-item.active{background:var(--gold);color:#000 !important}
+  .nav-item.active svg{color:#000}
+  .side-balance{background:linear-gradient(135deg,#1a1500,#0a2e22);border:1px solid rgba(255,213,0,.35)}
+  .side-balance b{color:var(--gold);font-size:1.65rem}
+  .side-balance button{background:var(--gold);color:#000;letter-spacing:.06em;box-shadow:0 6px 18px rgba(255,213,0,.25)}
+  .topbar{background:rgba(0,0,0,.92) !important;border-bottom:1px solid #222228}
+  .topbar h1{font-size:1.35rem;letter-spacing:.05em}
+  .btn{letter-spacing:.06em;font-weight:900}
+  .btn-primary{background:var(--gold);color:#000 !important;box-shadow:0 8px 22px rgba(255,213,0,.28)}
+  .btn-primary:hover{background:#ffe135;color:#000}
+  .btn-teal{background:var(--teal);color:#000 !important;font-weight:900}
+  .btn-ghost{background:#111116;color:#fff;border-color:#2e2e36}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .period{background:#111116;border-color:#2a2a32}
+  .period button[aria-pressed="true"]{background:var(--gold);color:#000}
+  .chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#000}
+  .chip{letter-spacing:.04em}
+  .card,.kpi,.product,.w-card{background:#0f0f12;border-color:#26262e}
+  .kpi b{color:#fff}
+  .kpi label{color:var(--gold);letter-spacing:.08em}
+  .catalog-hero{background:linear-gradient(135deg,#000 0%,#1a1200 55%,#0a1f18 100%);border:1.5px solid rgba(255,213,0,.55);box-shadow:0 16px 40px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.04);padding:28px 24px}
+  .catalog-hero h2{font-size:1.65rem;line-height:1.05;letter-spacing:.04em}
+  .catalog-hero h2::after{content:" — COMISSÃO ATÉ 40% • SAQUE VIA PIX";color:var(--gold);display:block;font-size:.92rem;margin-top:8px;letter-spacing:.08em}
+  .catalog-stats b{color:var(--gold)}
+  .cat-tile{background:#0f0f12;border-color:#2a2a32}
+  .cat-tile:hover{border-color:var(--gold)}
+  .cat-tile[aria-pressed="true"]{background:#221e00;border-color:var(--gold)}
+  .cat-tile .n{color:var(--gold)}
+  .p-cat{background:var(--gold);color:#000;letter-spacing:.08em}
+  .product{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .product:hover{transform:translateY(-3px);border-color:rgba(255,213,0,.6);box-shadow:0 18px 36px rgba(0,0,0,.7)}
+  .product h3{font-size:1.08rem;letter-spacing:.03em}
+  .p-price .val{color:var(--gold);font-size:1.55rem;letter-spacing:.02em}
+  .p-price .from{color:#fff;letter-spacing:.08em}
+  .p-comm{background:#0a2e22;border:1px solid rgba(0,229,160,.35);border-radius:12px;padding:8px 10px}
+  .p-comm b{color:var(--teal) !important;font-size:1.12rem}
+  .p-comm span{color:#c8ffe9}
+  .p-detail{background:#17171c;border:1px solid #26262e;color:#e8e8f0}
+  .search,.filter-selects select{background:#0f0f12;border-color:#2a2a32;color:#fff}
+  .proto-note{background:#221e00;border-color:rgba(255,213,0,.45);color:#fff}
+  .proto-note p{color:#e8e2b8}
+  .transfer-note{background:#0a2e22;border:1px solid rgba(0,229,160,.3)}
+  .badge{letter-spacing:.06em}
+  .b-ok{background:#0a2e22;color:var(--teal)}
+  .b-info{background:#22173d;color:#c4b5fd}
+  .comm{color:var(--teal) !important}
+  .delta{background:#0a2e22;color:var(--teal)}
+  .ic-t,.ic-v,.ic-a,.ic-r{background:#1c1c22}
+  .tbl th{color:var(--gold)}
+  .w-card.hero-w{background:linear-gradient(135deg,#1a1500,#000);border-color:rgba(255,213,0,.5)}
+  .w-card.hero-w b{color:var(--gold)}
+  .toast{background:var(--gold);color:#000;border:1px solid #000;letter-spacing:.05em}
 </style>
 </head>
 <body>
